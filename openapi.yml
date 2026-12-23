@@ -11,7 +11,7 @@ info:
 servers:
   - url: http://localhost:8000
     description: Development server
-  - url: https://api.leichte-sprache.example.com
+  - url: https://api.leichte-sprache.ai
     description: Production server
 
 paths:
@@ -142,7 +142,7 @@ paths:
                   max_iterations: 15
                   target_violations: 0
                   provider: "openai"
-                  model: "gpt-4o-mini"
+                  model: "gpt-5-nano"
                   debug: "DEBUG"
       responses:
         '200':
@@ -173,7 +173,7 @@ paths:
                     text: "Die Zufahrt für die Feuerwehr ist 4 Meter breit. Halten Sie die Zufahrt immer frei."
                     violations: 1
                 provider: "openai"
-                model: "gpt-4o"
+                model: "gpt-5-mini"
         '400':
           description: Ungültige Anfrage
           content:
@@ -308,8 +308,8 @@ paths:
                   provider:
                     openai:
                       verfuegbar: true
-                      modelle: ["gpt-4o", "gpt-4o-mini"]
-                      standard: "gpt-4o"
+                      modelle: ["gpt-5-mini", "gpt-5-nano", "gpt-5.2"]
+                      standard: "gpt-5-mini"
                     ollama:
                       verfuegbar: true
                       modelle: ["mistral-nemo:12b", "llama3:8b"]
@@ -496,9 +496,9 @@ components:
           example: "openai"
         model:
           type: string
-          description: "LLM-Modell (z.B. 'gpt-4o-mini' für OpenAI, 'gemini-3-flash' für Google)"
+          description: "LLM-Modell (z.B. 'gpt-5-mini' für OpenAI, 'gemini-3-flash' für Google)"
           nullable: true
-          example: "gpt-4o-mini"
+          example: "gpt-5-mini"
         debug:
           type: string
           description: "Log-Level: INFO (Standard), WARN (nur Warnungen), DEBUG (Details)"
@@ -597,7 +597,7 @@ components:
         model:
           type: string
           description: Verwendetes LLM-Modell
-          example: "gpt-4o"
+          example: "gpt-5-mini"
 
   securitySchemes:
     BearerAuth:
